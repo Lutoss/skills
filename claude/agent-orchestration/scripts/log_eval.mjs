@@ -29,6 +29,22 @@ const DEFAULT_KINDS = [
 ];
 const VERDICTS = ["accepted", "accepted_with_edits", "rejected", "escalated", "blocked"];
 const EFFORTS = ["minimal", "low", "medium", "high", "xhigh", "max", "unknown"];
+const FLAGS = ["new-kind", "exploration", "help"];
+const USAGE = `usage: log_eval.mjs <add|regen|kinds> [--data-dir path] [options]
+
+add options:
+  --model <name>          required
+  --task-kind <kind>      required; see 'kinds' (--new-kind registers a new one)
+  --correctness <1-10>    required
+  --taste <1-10>          required
+  --efficiency <1-10>     required
+  --verdict <v>           required: ${VERDICTS.join(" | ")}
+  --learning <text>       required, at most 500 characters kept
+  --effort <e>            ${EFFORTS.join(" | ")} (default: unknown)
+  --project <name>        optional
+  --duration-min <n>      optional
+  --exploration           flag: run was a deliberate exploration
+  --new-kind              flag: register an unknown --task-kind`;
 
 function parseArgs(argv) {
   const args = { _: [] };
@@ -37,7 +53,9 @@ function parseArgs(argv) {
     if (a.startsWith("--")) {
       const key = a.slice(2);
       const next = argv[i + 1];
-      if (next === undefined || next.startsWith("--")) args[key] = true;
+      if (FLAGS.includes(key)) args[key] = true;
+      // Checked per occurrence, so a later `--key value` cannot hide an empty one.
+      else if (next === undefined || next.startsWith("--")) fail(`--${key} needs a value`);
       else { args[key] = next; i++; }
     } else args._.push(a);
   }
@@ -208,7 +226,8 @@ const args = parseArgs(process.argv.slice(2));
 const cmd = args._[0];
 const dataDir = resolveDataDir(args);
 
-if (cmd === "add") cmdAdd(args, dataDir);
+if (args.help || cmd === "help") console.log(USAGE);
+else if (cmd === "add") cmdAdd(args, dataDir);
 else if (cmd === "regen") { cmdRegen(dataDir); console.log(`regenerated ${path.join(dataDir, "SCOREBOARD.md")}`); }
 else if (cmd === "kinds") console.log(loadKinds(dataDir).join("\n"));
-else fail("usage: log_eval.mjs <add|regen|kinds> [--data-dir path] [options]");
+else fail(USAGE);

@@ -36,10 +36,11 @@ claude -p --model opus --effort max "<review packet>"
 ```
 
 Prefer the bundled wrapper for real reviews — it adds the smoke test, a
-timeout, and output capture:
+timeout, and output capture. It needs PowerShell 7 (`pwsh`); Windows
+PowerShell 5.1 stops with an error:
 
 ```powershell
-powershell -File <skill-dir>/scripts/invoke-claude-review.ps1 -PromptPath .\review-packet.md -OutputPath .\claude-findings.md
+pwsh -File <skill-dir>/scripts/invoke-claude-review.ps1 -PromptPath .\review-packet.md -OutputPath .\claude-findings.md
 ```
 
 Rules:

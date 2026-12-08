@@ -3,18 +3,22 @@
 param(
     [Parameter(Position = 0)][string]$Pack,
     [Parameter(Position = 1)][string]$Scope = "global",
-    [Parameter(Position = 2)][string]$TargetDir = "."
+    [Parameter(Position = 2)][string]$TargetDir = ".",
+    [switch]$Force,
+    [switch]$Help
 )
 
 $ErrorActionPreference = "Stop"
 
 function Show-Usage {
     Write-Host @"
-Usage: install.ps1 <pack> [scope] [target-dir]
+Usage: install.ps1 <pack> [scope] [target-dir] [-Force]
 
   pack        claude | codex
   scope       global (default) | project
   target-dir  project scope only: target directory (default: current dir)
+  -Force      replace skills that already exist at the destination
+              (default: skip them and keep your version)
 
 Destinations:
   claude global    `$HOME\.claude\skills
@@ -23,9 +27,16 @@ Destinations:
   codex  project   <target-dir>\.agents\skills
 
 Examples:
+  .\install.ps1 claude project C:\path\to\repo
   .\install.ps1 claude
-  .\install.ps1 codex project C:\path\to\repo
+  .\install.ps1 codex -Force
 "@
+}
+
+# '--help' / '-h' typed in a PowerShell session arrive as the pack argument.
+if ($Help -or $Pack -in @('--help', '-h', '/?')) {
+    Show-Usage
+    exit 0
 }
 
 $RepoDir = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -46,11 +57,11 @@ switch ($Scope) {
         $Dest = Join-Path $HOME $SubDir
     }
     "project" {
-        if (-not (Test-Path -Path $TargetDir -PathType Container)) {
+        if (-not (Test-Path -LiteralPath $TargetDir -PathType Container)) {
             Write-Host "Error: target directory '$TargetDir' does not exist."
             exit 1
         }
-        $Dest = Join-Path (Resolve-Path -Path $TargetDir).Path $SubDir
+        $Dest = Join-Path (Resolve-Path -LiteralPath $TargetDir).Path $SubDir
     }
     default {
         Write-Host "Error: scope must be 'global' or 'project'."
@@ -60,31 +71,42 @@ switch ($Scope) {
     }
 }
 
-if (-not (Test-Path -Path $Dest)) {
+if (-not (Test-Path -LiteralPath $Dest)) {
     New-Item -ItemType Directory -Path $Dest -Force | Out-Null
 }
 
 $Installed = @()
-$Overwritten = 0
+$Skipped = @()
+$Replaced = 0
 
 $PackDir = Join-Path $RepoDir $Pack
 # Directories only: loose files (README, ...) are skipped.
-foreach ($SkillDir in (Get-ChildItem -Path $PackDir | Where-Object { $_.PSIsContainer })) {
+foreach ($SkillDir in (Get-ChildItem -LiteralPath $PackDir | Where-Object { $_.PSIsContainer })) {
     $Name = $SkillDir.Name
     $Target = Join-Path $Dest $Name
-    if (Test-Path -Path $Target) {
-        Write-Host "Overwriting existing skill: $Name"
-        Remove-Item -Path $Target -Recurse -Force
-        $Overwritten++
+    if (Test-Path -LiteralPath $Target) {
+        if (-not $Force) {
+            Write-Host "Skipping existing skill: $Name"
+            $Skipped += $Name
+            continue
+        }
+        Write-Host "Replacing existing skill: $Name"
+        Remove-Item -LiteralPath $Target -Recurse -Force
+        $Replaced++
     }
-    Copy-Item -Path $SkillDir.FullName -Destination $Target -Recurse
+    Copy-Item -LiteralPath $SkillDir.FullName -Destination $Target -Recurse
     $Installed += $Name
 }
 
 Write-Host ""
-Write-Host "Installed $($Installed.Count) skill(s) to $Dest ($Overwritten overwritten):"
+Write-Host "Installed $($Installed.Count) skill(s) to $Dest ($Replaced replaced, $($Skipped.Count) skipped):"
 foreach ($Name in $Installed) {
     Write-Host "  - $Name"
+}
+if ($Skipped.Count -gt 0) {
+    Write-Host ""
+    Write-Host "Skipped because they already exist (your versions were kept): $($Skipped -join ', ')"
+    Write-Host "Run again with -Force to replace them with the pack versions."
 }
 Write-Host ""
 Write-Host "Optional companion: the skills reference mattpocock/skills (code-review, tdd, handoff, ...)."
