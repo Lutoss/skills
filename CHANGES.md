@@ -2,6 +2,15 @@
 
 # CHANGES — Was geändert wurde und warum
 
+## 2026-12-08 — Fehler aus einer Repo-Bewertung behoben
+
+- **Installer überschreiben nicht mehr ungefragt** (`install.sh`, `install.ps1`): Ein gleichnamiger Skill am Ziel wird übersprungen und in der Zusammenfassung genannt; ersetzen nur mit `--force` / `-Force`. Neu: `-h`/`--help`, Fehler bei zu vielen Argumenten (`install.sh`). Vorher löschte die globale Standardinstallation gleichnamige eigene Skills ohne Rückfrage.
+- **implement-issues** (`scripts/issue-utils.mjs`, beide Packs): Ein Issue mit `Implementation: needs-info` kommt nicht mehr in die Arbeitswelle; Prioritäts-Schlüsselwörter greifen nur noch am Wortanfang („requirements“ ist kein `ui`). Regressionstest `scripts/issue-utils.test.mjs` (`node --test`).
+- **youtube-transcript** (`scripts/yt_transcript.py`): installiert yt-dlp nicht mehr mit `--break-system-packages`; scheitert pip, nennt das Skript `pipx` oder ein venv als Weg.
+- **agent-orchestration** (`scripts/log_eval.mjs`, beide Packs): Eine Option ohne Wert (etwa `--learning` am Zeilenende) bricht mit Fehler ab, statt `"true"` zu speichern; `--help` zeigt alle Optionen.
+- **review-loop** (Codex-Pack): `invoke-claude-review.ps1` bricht unter Windows PowerShell 5.1 mit klarer Meldung ab (braucht `pwsh`), die Anleitung ruft `pwsh -File` auf.
+- **README/LICENSE:** `agent-orchestration` in der Skill-Tabelle, veralteter zweiter Strukturbaum mit falschen Zahlen entfernt, Installer-Verhalten beschrieben; Lizenzhinweis auf längst entfernte `MattSkills`-Ordner gestrichen.
+
 ## 2026-08-06 (2) — agent-orchestration: Kimi K3 als vierter Worker
 
 - **Kimi K3 via OpenRouter ergänzt** (beide Packs, `references/delegation-recipes.md`): OpenAI-kompatibler Chat-Call (`moonshotai/kimi-k3`), Key nur aus lokalem Secrets-Store, nie in Output oder Commits. Gotchas dokumentiert: always-thinking (max_tokens großzügig), Exacto-Routing für Tool-lastige Jobs, First-Party-Key als Caching-Alternative. Verifiziert mit erfolgreichem API-Call am 06.08. Stärken-Einordnung: unabhängige Drittmeinung jenseits Anthropic/OpenAI-Lineage plus 1M-Kontext-Reads.

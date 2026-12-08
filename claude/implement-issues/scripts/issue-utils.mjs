@@ -70,11 +70,11 @@ export function countAcceptanceCriteria(text) {
 
 export function priorityRank(issue) {
   const haystack = `${issue.title} ${issue.status} ${issue.labels.join(" ")} ${issue.category}`.toLowerCase();
-  if (/(critical|bug|bugfix|regression|hotfix)/.test(haystack)) return 1;
-  if (/(infra|infrastructure|test|typecheck|lint|build|dev script|tooling)/.test(haystack)) return 2;
-  if (/(tracer|slice|vertical|feature)/.test(haystack)) return 3;
-  if (/(polish|quick win|copy|ui|ux|cleanup)/.test(haystack)) return 4;
-  if (/(refactor|architecture|deep module)/.test(haystack)) return 5;
+  if (/\b(critical|bug|bugfix|regression|hotfix)/.test(haystack)) return 1;
+  if (/\b(infra|infrastructure|test|typecheck|lint|build|dev script|tooling)/.test(haystack)) return 2;
+  if (/\b(tracer|slice|vertical|feature)/.test(haystack)) return 3;
+  if (/\b(polish|quick win|copy|ui|ux|cleanup)/.test(haystack)) return 4;
+  if (/\b(refactor|architecture|deep module)/.test(haystack)) return 5;
   return 3;
 }
 
@@ -139,6 +139,7 @@ export function parseIssue(file, root = process.cwd()) {
     status === "ready-for-human" ||
     status === "needs-info" ||
     status === "needs-triage" ||
+    /^needs-info$/i.test(implementation) ||
     labels.includes("ready-for-human") ||
     labels.includes("needs-info") ||
     labels.includes("needs-triage");

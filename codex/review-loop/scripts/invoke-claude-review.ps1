@@ -30,6 +30,12 @@ Optional:
   exit 0
 }
 
+# ProcessStartInfo.ArgumentList exists only in .NET Core, i.e. PowerShell 7+.
+if ($PSVersionTable.PSVersion.Major -lt 7) {
+  Write-Error "invoke-claude-review.ps1 needs PowerShell 7 (pwsh); this is $($PSVersionTable.PSVersion). Run it with: pwsh -File <skill-dir>/scripts/invoke-claude-review.ps1 ..."
+  exit 2
+}
+
 if (-not $PromptPath -or -not $OutputPath) {
   throw "PromptPath and OutputPath are required. Use -Help for usage."
 }
