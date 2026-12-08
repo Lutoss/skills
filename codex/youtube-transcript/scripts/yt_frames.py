@@ -51,13 +51,12 @@ def ytdlp_cmd():
     # Never pass --break-system-packages: on an externally managed Python (PEP 668)
     # pip refuses, and the user decides how to install (pipx, venv, --user).
     print("yt-dlp not found; installing it with pip ...", file=sys.stderr)
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "yt-dlp"], capture_output=True)
-    try:
-        import yt_dlp  # noqa: F401
+    r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "yt-dlp"], capture_output=True)
+    if r.returncode == 0:
+        # A new interpreter also sees a user site directory pip has just created.
         return [sys.executable, "-m", "yt_dlp"]
-    except ImportError:
-        sys.exit("Could not install yt-dlp with pip. Install it yourself, e.g. "
-                 "'pipx install yt-dlp' or 'pip install yt-dlp' in a virtual environment, then run again.")
+    sys.exit("Could not install yt-dlp with pip. Install it yourself, e.g. "
+             "'pipx install yt-dlp' or 'pip install yt-dlp' in a virtual environment, then run again.")
 
 
 def ensure_pillow():
@@ -65,12 +64,17 @@ def ensure_pillow():
         from PIL import Image  # noqa: F401
     except ImportError:
         print("Pillow not found; installing it with pip ...", file=sys.stderr)
-        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "Pillow"], capture_output=True)
-        try:
-            from PIL import Image  # noqa: F401,F811
-        except ImportError:
+        r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "Pillow"], capture_output=True)
+        if r.returncode != 0:
             sys.exit("Could not install Pillow with pip. Install it yourself, e.g. "
                      "'pip install Pillow' in a virtual environment, then run again.")
+        # pip may have created the user site directory only now; make it importable here.
+        import importlib
+        import site
+        user_site = site.getusersitepackages()
+        if site.ENABLE_USER_SITE and user_site not in sys.path:
+            site.addsitedir(user_site)
+        importlib.invalidate_caches()
 
 
 def hms(seconds, with_hours):
