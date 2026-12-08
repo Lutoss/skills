@@ -34,6 +34,8 @@ test("priority keywords match at word starts, not inside other words", (t) => {
   assert.equal(rank("Menütest anzeigen"), 3);
   assert.equal(rank("Menütest anzeigen"), 3); // ü as u + combining diaeresis
   assert.equal(rank("Fix smoke_test"), 3);
+  assert.equal(rank("⚠️Bug beim Login"), 1); // emoji variation selector is no letter
+  assert.equal(rank("\u{1F6E0}️Build reparieren"), 2);
   assert.equal(rank("Polish UI spacing"), 4);
   assert.equal(rank("Fix login bug"), 1);
   assert.equal(rank("Add tests for parser"), 2);

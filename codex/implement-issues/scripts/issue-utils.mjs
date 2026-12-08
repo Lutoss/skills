@@ -70,11 +70,11 @@ export function countAcceptanceCriteria(text) {
 
 export function priorityRank(issue) {
   const haystack = `${issue.title} ${issue.status} ${issue.labels.join(" ")} ${issue.category}`.toLowerCase();
-  if (/(?<![\p{L}\p{M}\p{N}_])(critical|bug|bugfix|regression|hotfix)/u.test(haystack)) return 1;
-  if (/(?<![\p{L}\p{M}\p{N}_])(infra|infrastructure|test|typecheck|lint|build|dev script|tooling)/u.test(haystack)) return 2;
-  if (/(?<![\p{L}\p{M}\p{N}_])(tracer|slice|vertical|feature)/u.test(haystack)) return 3;
-  if (/(?<![\p{L}\p{M}\p{N}_])(polish|quick win|copy|ui|ux|cleanup)/u.test(haystack)) return 4;
-  if (/(?<![\p{L}\p{M}\p{N}_])(refactor|architecture|deep module)/u.test(haystack)) return 5;
+  if (/(?<![\p{L}\p{N}_]\p{M}*)(critical|bug|bugfix|regression|hotfix)/u.test(haystack)) return 1;
+  if (/(?<![\p{L}\p{N}_]\p{M}*)(infra|infrastructure|test|typecheck|lint|build|dev script|tooling)/u.test(haystack)) return 2;
+  if (/(?<![\p{L}\p{N}_]\p{M}*)(tracer|slice|vertical|feature)/u.test(haystack)) return 3;
+  if (/(?<![\p{L}\p{N}_]\p{M}*)(polish|quick win|copy|ui|ux|cleanup)/u.test(haystack)) return 4;
+  if (/(?<![\p{L}\p{N}_]\p{M}*)(refactor|architecture|deep module)/u.test(haystack)) return 5;
   return 3;
 }
 
