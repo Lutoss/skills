@@ -33,7 +33,8 @@ Examples:
 "@
 }
 
-if ($Help) {
+# '--help' / '-h' typed in a PowerShell session arrive as the pack argument.
+if ($Help -or $Pack -in @('--help', '-h', '/?')) {
     Show-Usage
     exit 0
 }
@@ -56,11 +57,11 @@ switch ($Scope) {
         $Dest = Join-Path $HOME $SubDir
     }
     "project" {
-        if (-not (Test-Path -Path $TargetDir -PathType Container)) {
+        if (-not (Test-Path -LiteralPath $TargetDir -PathType Container)) {
             Write-Host "Error: target directory '$TargetDir' does not exist."
             exit 1
         }
-        $Dest = Join-Path (Resolve-Path -Path $TargetDir).Path $SubDir
+        $Dest = Join-Path (Resolve-Path -LiteralPath $TargetDir).Path $SubDir
     }
     default {
         Write-Host "Error: scope must be 'global' or 'project'."
@@ -70,7 +71,7 @@ switch ($Scope) {
     }
 }
 
-if (-not (Test-Path -Path $Dest)) {
+if (-not (Test-Path -LiteralPath $Dest)) {
     New-Item -ItemType Directory -Path $Dest -Force | Out-Null
 }
 
@@ -80,20 +81,20 @@ $Replaced = 0
 
 $PackDir = Join-Path $RepoDir $Pack
 # Directories only: loose files (README, ...) are skipped.
-foreach ($SkillDir in (Get-ChildItem -Path $PackDir | Where-Object { $_.PSIsContainer })) {
+foreach ($SkillDir in (Get-ChildItem -LiteralPath $PackDir | Where-Object { $_.PSIsContainer })) {
     $Name = $SkillDir.Name
     $Target = Join-Path $Dest $Name
-    if (Test-Path -Path $Target) {
+    if (Test-Path -LiteralPath $Target) {
         if (-not $Force) {
             Write-Host "Skipping existing skill: $Name"
             $Skipped += $Name
             continue
         }
         Write-Host "Replacing existing skill: $Name"
-        Remove-Item -Path $Target -Recurse -Force
+        Remove-Item -LiteralPath $Target -Recurse -Force
         $Replaced++
     }
-    Copy-Item -Path $SkillDir.FullName -Destination $Target -Recurse
+    Copy-Item -LiteralPath $SkillDir.FullName -Destination $Target -Recurse
     $Installed += $Name
 }
 

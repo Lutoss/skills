@@ -4,10 +4,10 @@
 
 ## 2026-12-08 — Fehler aus einer Repo-Bewertung behoben
 
-- **Installer überschreiben nicht mehr ungefragt** (`install.sh`, `install.ps1`): Ein gleichnamiger Skill am Ziel wird übersprungen und in der Zusammenfassung genannt; ersetzen nur mit `--force` / `-Force`. Neu: `-h`/`--help`, Fehler bei zu vielen Argumenten (`install.sh`). Vorher löschte die globale Standardinstallation gleichnamige eigene Skills ohne Rückfrage.
-- **implement-issues** (`scripts/issue-utils.mjs`, beide Packs): Ein Issue mit `Implementation: needs-info` kommt nicht mehr in die Arbeitswelle; Prioritäts-Schlüsselwörter greifen nur noch am Wortanfang („requirements“ ist kein `ui`). Regressionstest `scripts/issue-utils.test.mjs` (`node --test`).
-- **youtube-transcript** (`scripts/yt_transcript.py`): installiert yt-dlp nicht mehr mit `--break-system-packages`; scheitert pip, nennt das Skript `pipx` oder ein venv als Weg.
-- **agent-orchestration** (`scripts/log_eval.mjs`, beide Packs): Eine Option ohne Wert (etwa `--learning` am Zeilenende) bricht mit Fehler ab, statt `"true"` zu speichern; `--help` zeigt alle Optionen.
+- **Installer überschreiben nicht mehr ungefragt** (`install.sh`, `install.ps1`): Ein gleichnamiger Skill am Ziel wird übersprungen und in der Zusammenfassung genannt; ersetzen nur mit `--force` / `-Force`. Auch eine Datei oder ein Link mit dem Namen eines Skills wird übersprungen; `install.ps1` behandelt Pfade wörtlich (eckige Klammern im Projektpfad). Neu: `-h`/`--help` (auch direkt in einer PowerShell-Sitzung), Fehler bei zu vielen Argumenten (`install.sh`), `install.sh` ist ausführbar. Vorher löschte die globale Standardinstallation gleichnamige eigene Skills ohne Rückfrage.
+- **implement-issues** (`scripts/issue-utils.mjs`, beide Packs): Ein Issue mit `Implementation: needs-info` kommt nicht mehr in die Arbeitswelle; Prioritäts-Schlüsselwörter greifen nur noch am Wortanfang, auch nach Umlauten („requirements“ ist kein `ui`, „Menütest“ kein `test`). Regressionstest `scripts/issue-utils.test.mjs` (`node --test`).
+- **youtube-transcript** (`scripts/yt_transcript.py`, `scripts/yt_frames.py`): installiert yt-dlp und Pillow nicht mehr mit `--break-system-packages`; scheitert pip, nennt das Skript `pipx` oder ein venv als Weg.
+- **agent-orchestration** (`scripts/log_eval.mjs`, beide Packs): Eine Option ohne Wert (etwa `--learning` am Zeilenende) bricht mit Fehler ab, statt `"true"` zu speichern, auch wenn sie danach noch einmal mit Wert folgt; `--help` zeigt alle Optionen.
 - **review-loop** (Codex-Pack): `invoke-claude-review.ps1` bricht unter Windows PowerShell 5.1 mit klarer Meldung ab (braucht `pwsh`), die Anleitung ruft `pwsh -File` auf.
 - **README/LICENSE:** `agent-orchestration` in der Skill-Tabelle, veralteter zweiter Strukturbaum mit falschen Zahlen entfernt, Installer-Verhalten beschrieben; Lizenzhinweis auf längst entfernte `MattSkills`-Ordner gestrichen.
 

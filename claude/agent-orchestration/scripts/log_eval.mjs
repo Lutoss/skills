@@ -53,7 +53,9 @@ function parseArgs(argv) {
     if (a.startsWith("--")) {
       const key = a.slice(2);
       const next = argv[i + 1];
-      if (next === undefined || next.startsWith("--")) args[key] = true;
+      if (FLAGS.includes(key)) args[key] = true;
+      // Checked per occurrence, so a later `--key value` cannot hide an empty one.
+      else if (next === undefined || next.startsWith("--")) fail(`--${key} needs a value`);
       else { args[key] = next; i++; }
     } else args._.push(a);
   }
@@ -222,9 +224,6 @@ function cmdRegen(dataDir) {
 
 const args = parseArgs(process.argv.slice(2));
 const cmd = args._[0];
-// An option written without its value parses as `true`; only the flags may do that.
-for (const [key, value] of Object.entries(args))
-  if (value === true && !FLAGS.includes(key)) fail(`--${key} needs a value`);
 const dataDir = resolveDataDir(args);
 
 if (args.help || cmd === "help") console.log(USAGE);
