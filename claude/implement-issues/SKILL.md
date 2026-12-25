@@ -1,13 +1,13 @@
 ---
 name: implement-issues
-description: Implement ready local Markdown issues produced by to-issues using dependency-aware parallel subagent batches and TDD. Use when the user says /implement-issues, run the issues, implement ready issues, work through .scratch issues, loop over issues, parallelize issue implementation, or wants to start implementation after approving /to-issues output.
+description: Implement ready local Markdown issues produced by to-tickets using dependency-aware parallel subagent batches and TDD. Use when the user says /implement-issues, run the issues, implement ready issues, work through .scratch issues, loop over issues, parallelize issue implementation, or wants to start implementation after approving /to-tickets output.
 ---
 
 # Implement Issues
 
 Turn approved `.scratch/<feature>/issues/*.md` files into working code, one dependency wave at a time.
 
-This skill is designed to run immediately after /to-issues (local tracker): once the user approves the issue breakdown, invoke this skill with the feature directory or issue paths.
+This skill is designed to run immediately after /to-tickets (local tracker): once the user approves the issue breakdown, invoke this skill with the feature directory or issue paths.
 
 The intended shape: humans review idea, PRD, and issue split; AFK agents handle implementation; QA/code review comes back to humans or a fresh review agent afterwards.
 

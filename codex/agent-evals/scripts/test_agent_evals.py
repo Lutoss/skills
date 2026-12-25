@@ -156,6 +156,22 @@ class AgentEvalsTests(unittest.TestCase):
             )
         conn.close()
 
+    def test_second_opinion_cold_start_default(self) -> None:
+        conn = agent_evals.connect(self.db)
+        result = agent_evals.recommendation(
+            conn,
+            task_kind="code_review",
+            risk_class="medium",
+            read_write_mode="read",
+            lane="second_opinion",
+            min_samples=5,
+        )
+        self.assertEqual(result["source"], "cold_start_default")
+        self.assertEqual(result["provider"], "claude-code")
+        self.assertEqual(result["model_id"], "fable")
+        self.assertEqual(result["reasoning_effort"], "high")
+        conn.close()
+
 
 if __name__ == "__main__":
     unittest.main()

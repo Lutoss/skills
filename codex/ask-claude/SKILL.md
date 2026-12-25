@@ -27,11 +27,11 @@ Do not include your preferred answer. Claude should receive evidence, not the ma
 
 First confirm claude auth status reports a logged-in session. Then run:
 
-    python "<skill-dir>\scripts\invoke_claude.py" --prompt-file "<packet.md>" --cwd "<trusted-project>" --task-kind code_review --risk medium --model opus --effort high --output "<result.json>"
+    python "<skill-dir>\scripts\invoke_claude.py" --prompt-file "<packet.md>" --cwd "<trusted-project>" --task-kind code_review --risk medium --model fable --effort high --output "<result.json>"
 
 The adapter uses Claude Code safe mode with only Read, Glob, and Grep. Add --allow-web only when the task requires public web research. It denies Bash and editing tools. Version 1 must never use Claude for writes, commits, messages, merges, or deployment.
 
-Use the user's requested Claude model when specified. Otherwise ask Agent Evals for the second_opinion lane; cold start defaults to opus with high effort. Do not guess the resolved model: the adapter records model IDs reported by Claude Code.
+Use the user's requested Claude model when specified. Otherwise ask Agent Evals for the second_opinion lane; cold start defaults to fable with high effort. Do not guess the resolved model: the adapter records model IDs reported by Claude Code.
 
 See [claude-contract.md](references/claude-contract.md) for the result schema and failure semantics.
 
