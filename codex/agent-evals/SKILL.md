@@ -18,7 +18,12 @@ Use the store CLI at scripts/agent_evals.py. Keep database details behind this i
 Use --lane second_opinion for a cross-model reviewer such as Claude.
 
 4. Spawn only when the user or another applicable instruction authorizes subagents.
-5. Prefer a model-pinned custom agent. After spawn returns an agent ID, annotate the hook-created run:
+5. Prefer a model-pinned custom agent. The pack installs no hooks. If you wired `hook-start` and `hook-stop` to Codex's subagent hooks yourself, the run already exists when spawn returns; otherwise register it first and close it when the subagent returns:
+
+    python "<skill-dir>\scripts\agent_evals.py" start --agent-id "<id>" --agent-type "<agent type>"
+    python "<skill-dir>\scripts\agent_evals.py" stop --agent-id "<id>"
+
+   After spawn returns an agent ID, annotate the run:
 
     python "<skill-dir>\scripts\agent_evals.py" annotate --agent-id "<id>" --model-id "gpt-5.6-terra" --reasoning medium --task-kind codebase_exploration --risk low --mode read
 

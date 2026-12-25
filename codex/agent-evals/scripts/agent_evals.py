@@ -462,7 +462,7 @@ def recommendation(
             "note": "Use verification and human gates independently of this recommendation.",
         }
     if lane == "second_opinion":
-        fallback = ("claude-code", "opus", "high")
+        fallback = ("claude-code", "fable", "high")
     elif read_write_mode == "read" and risk_class in {"low", "medium"}:
         fallback = ("openai", "gpt-5.6-terra", "medium")
     else:

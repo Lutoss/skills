@@ -109,7 +109,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--cwd", type=Path, default=Path.cwd())
     parser.add_argument("--task-kind", required=True)
     parser.add_argument("--risk", choices=["low", "medium", "high"], required=True)
-    parser.add_argument("--model", default="opus")
+    parser.add_argument("--model", default="fable")
     parser.add_argument("--effort", choices=["low", "medium", "high", "xhigh", "max"], default="high")
     parser.add_argument("--allow-web", action="store_true")
     parser.add_argument("--timeout", type=int, default=900)

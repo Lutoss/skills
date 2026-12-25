@@ -69,14 +69,14 @@ Learning capture: Record evidence-backed workflow rules in the final brief,
 7. Draft the Loop Contract using the template in the Output section below.
 8. Select subloops from the installed skills, such as /handoff (context
    briefs), /diagnosing-bugs, /tdd, /code-review, /review-loop, /implement,
-   or /to-issues.
+   or /to-tickets.
 9. Define the smallest reference test slice.
 10. Prefer a Kanban/backlog loop over a linear phase plan when work can split.
 11. Mark which steps can run AFK and which require Privacy or Human Gate.
 12. Mark whether subagents may be used and whether new visible chats/threads
     require explicit Go.
 13. If the user asked for a reusable skill, create or update a `SKILL.md`
-    (see /writing-great-skills for the craft) and run validation.
+    (see /writing-for-agents for the craft) and run validation.
 
 ## Output
 

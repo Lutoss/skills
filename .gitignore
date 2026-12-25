@@ -10,8 +10,6 @@ desktop.ini
 .idea/
 .vscode/
 
-# Machine-local agent-orchestration data-dir hints (may contain private paths)
-*/agent-orchestration/scripts/data-dir.txt
-
-# Privates Scoreboard (lebt im privaten Repo)
+# Local data and machine-local path hints, never committed
 data/
+*/*/scripts/data-dir.txt
