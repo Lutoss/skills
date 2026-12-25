@@ -8,8 +8,8 @@
 
 **Pack-specific notes:**
 
-- Skill cross-references use `$name` syntax; skills that are user-invoked only carry an `agents/openai.yaml` with `allow_implicit_invocation: false`.
+- Skill cross-references use `$name` syntax; `agent-evals`, `ask-claude` and `review-loop` carry an `agents/openai.yaml` with display name and default prompt.
 - `review-loop` gets its second opinion from **Claude Code** (`claude -p --model opus --effort max`, see `review-loop/references/claude-protocol.md` and `scripts/invoke-claude-review.ps1`).
-- `agent-evals` and `ask-claude` exist only in this pack (they wrap the Claude CLI from the Codex side).
+- `agent-evals` and `ask-claude` exist only in this pack: `ask-claude` wraps the Claude CLI from the Codex side, `agent-evals` keeps the local evaluation store that `ask-claude` writes to.
 - `youtube-transcript` needs Python 3 plus `ffmpeg` on PATH for the optional frame cards; `yt-dlp` and Pillow are auto-installed by the bundled scripts. Run its scripts with network approval — the sandbox blocks network by default.
 - References to skills from [mattpocock/skills](https://github.com/mattpocock/skills) (`$code-review`, `$tdd`, `$handoff`, ...) are optional handoff recommendations — install that pack separately for the full flow.

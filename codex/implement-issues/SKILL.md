@@ -1,13 +1,13 @@
 ---
 name: implement-issues
-description: Implement ready local Markdown issues produced by to-tickets using dependency-aware parallel subagent batches and TDD. Use when the user says implement-issues, run the issues, implement ready issues, work through .scratch issues, loop over issues, parallelize issue implementation, or wants to start implementation after approving $to-tickets output.
+description: Implement ready local Markdown issues (for example a to-tickets breakdown) using dependency-aware parallel subagent batches and TDD. Use when the user says implement-issues, run the issues, implement ready issues, work through .scratch issues, loop over issues, parallelize issue implementation, or wants to start implementation after approving $to-tickets output.
 ---
 
 # Implement Issues
 
 Turn approved `.scratch/<feature>/issues/*.md` files into working code, one dependency wave at a time.
 
-This skill is designed to run immediately after $to-tickets (local tracker): once the user approves the issue breakdown, invoke this skill with the feature directory or issue paths.
+This skill fits right after an issue breakdown such as $to-tickets (local tracker): once the user approves the breakdown, invoke this skill with the feature directory or issue paths. The helper scripts read the issue format shown under Inputs; a breakdown written in another shape has to be brought into that format first.
 
 The intended shape: humans review idea, PRD, and issue split; AFK agents handle implementation; QA/code review comes back to humans or a fresh review agent afterwards.
 
@@ -42,6 +42,24 @@ Only implement issues that are `Status: ready-for-agent` or have `ready-for-agen
 Treat `ready-for-agent` as AFK. Treat `ready-for-human`, `needs-info`, `needs-triage`, blocked issues, and completed issues as HITL/skipped.
 
 Local `Status:`/`Labels:` values always use the canonical role strings verbatim; the label remapping in `docs/agents/triage-labels.md` applies to remote trackers (GitHub/GitLab), not to local Markdown files.
+
+The helper scripts read these parts of an issue file; everything else is free text:
+
+```md
+# 02: Short title
+
+Status: ready-for-agent
+
+## Acceptance criteria
+
+- [ ] First criterion
+
+## Blocked by
+
+- 01
+```
+
+`Status:`, `Labels:` and `Implementation:` are plain lines without Markdown emphasis. `## Blocked by` is its own section with one blocker per line, named by issue number or file name, or `None`; a blocker the scripts cannot match counts as unfinished. The current $to-tickets local template writes `**Status:**` and `**Blocked by:**` as bold inline fields and puts the criteria below them without a heading: the scripts do not read that shape, so rewrite such files into the format above before the first wave.
 
 ## Workflow
 

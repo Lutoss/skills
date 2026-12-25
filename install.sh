@@ -89,6 +89,7 @@ skipped=""
 PACK_DIR="$REPO_DIR/$PACK"
 for skill in "$PACK_DIR"/*; do
   [ -d "$skill" ] || continue   # skip loose files (README, ...)
+  [ -f "$skill/SKILL.md" ] || continue   # not a skill (e.g. a leftover folder)
   name=$(basename "$skill")
   if [ -e "$DEST/$name" ] || [ -L "$DEST/$name" ]; then   # folder, file or link
     if [ "$FORCE" -ne 1 ]; then

@@ -80,8 +80,12 @@ $Skipped = @()
 $Replaced = 0
 
 $PackDir = Join-Path $RepoDir $Pack
-# Directories only: loose files (README, ...) are skipped.
-foreach ($SkillDir in (Get-ChildItem -LiteralPath $PackDir | Where-Object { $_.PSIsContainer })) {
+# Skill directories only: loose files (README, ...) and folders without a
+# SKILL.md (e.g. a leftover folder) are skipped.
+$SkillDirs = @(Get-ChildItem -LiteralPath $PackDir | Where-Object {
+    $_.PSIsContainer -and (Test-Path -LiteralPath (Join-Path $_.FullName 'SKILL.md') -PathType Leaf)
+})
+foreach ($SkillDir in $SkillDirs) {
     $Name = $SkillDir.Name
     $Target = Join-Path $Dest $Name
     if (Test-Path -LiteralPath $Target) {

@@ -10,5 +10,6 @@ desktop.ini
 .idea/
 .vscode/
 
-# Local data, never committed
+# Local data and machine-local path hints, never committed
 data/
+*/*/scripts/data-dir.txt

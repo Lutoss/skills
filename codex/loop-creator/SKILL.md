@@ -76,7 +76,7 @@ Learning capture: Record evidence-backed workflow rules in the final brief,
 12. Mark whether subagents may be used and whether new visible chats/threads
     require explicit Go.
 13. If the user asked for a reusable skill, create or update a `SKILL.md`
-    (see $writing-great-skills for the craft) and run validation.
+    (see $writing-for-agents for the craft) and run validation.
 
 ## Output
 

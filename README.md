@@ -65,7 +65,8 @@ version of a same-named skill stays as it is; the installer lists what it
 skipped. Pass `--force` (`install.sh`) or `-Force` (`install.ps1`) to replace
 existing skills with the pack versions. `-h` / `--help` (`-Help`) prints usage.
 The installers only add or replace skills; they never remove one that a later
-version of the pack no longer contains.
+version of the pack no longer contains. A folder without a `SKILL.md` is not
+treated as a skill.
 
 ### Manual install
 
@@ -78,16 +79,16 @@ Copy the skill folders from `<pack>/` into the destination so that it contains `
 
 ## Optional companion: mattpocock/skills
 
-Several skills reference skills from [mattpocock/skills](https://github.com/mattpocock/skills) (`code-review`, `tdd`, `handoff`, `to-tickets`, `grill-*`, `implement`, `diagnosing-bugs`) as recommended handoff targets. These references are **optional**: each skill works standalone and treats a missing target as "recommend to the user" rather than "invoke". For the full flow, install mattpocock/skills separately alongside this pack.
+Several skills reference skills from [mattpocock/skills](https://github.com/mattpocock/skills) (`code-review`, `tdd`, `handoff`, `to-tickets`, `grill-*`, `implement`, `diagnosing-bugs`) as handoff targets. Most of these references are recommendations, and the skill works without the target. A few steps name one directly and expect it to be installed: the worker prompt of `implement-issues` uses `tdd`, and `improve-project-structure` runs `grilling` after a proposal is chosen. For the full flow, install mattpocock/skills separately alongside this pack.
 
 ## Why two packs?
 
 The packs are deliberately maintained as two full copies rather than a single source with build tooling:
 
-- **Different invocation mechanics.** Claude uses `/name` references and frontmatter keys like `disable-model-invocation`; Codex uses `$name` references and `agents/openai.yaml` with `allow_implicit_invocation: false`.
+- **Different invocation mechanics.** Claude uses `/name` references and frontmatter keys like `disable-model-invocation`; Codex uses `$name` references and, for some skills, an `agents/openai.yaml` with display name and default prompt.
 - **Inverted second opinions.** `review-loop` in the Claude pack consults the Codex CLI; in the Codex pack it consults Claude Code — including different protocols and scripts.
 - **Pack-only skills.** `agent-evals` and `ask-claude` exist only on the Codex side.
-- **No build step.** Each pack is directly copyable; the duplication cost (seven shared skills; apart from `review-loop` the two copies differ in a few lines each) is accepted in exchange for zero tooling.
+- **No build step.** Each pack is directly copyable; the duplication cost (seven shared skills; apart from `review-loop`, most differences are platform-specific invocation instructions) is accepted in exchange for zero tooling.
 
 ## Tests
 
