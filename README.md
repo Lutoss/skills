@@ -77,9 +77,9 @@ Copy the skill folders from `<pack>/` into the destination so that it contains `
 | claude | `~/.claude/skills/` | `<repo>/.claude/skills/` |
 | codex | `$HOME/.agents/skills/` | `<repo>/.agents/skills/` |
 
-## Optional companion: mattpocock/skills
+## Companion: mattpocock/skills
 
-Several skills reference skills from [mattpocock/skills](https://github.com/mattpocock/skills) (`code-review`, `tdd`, `handoff`, `to-tickets`, `grill-*`, `implement`, `diagnosing-bugs`) as handoff targets. Most of these references are recommendations, and the skill works without the target. A few steps name one directly and expect it to be installed: the worker prompt of `implement-issues` uses `tdd`, and `improve-project-structure` runs `grilling` after a proposal is chosen. For the full flow, install mattpocock/skills separately alongside this pack.
+Several skills hand off by name to skills from [mattpocock/skills](https://github.com/mattpocock/skills): `code-review`, `tdd`, `handoff`, `to-tickets`, `grilling`, `grill-with-docs`, `implement`, `diagnosing-bugs`, `codebase-design`, `improve-codebase-architecture` and `writing-for-agents`. This pack installs without them, but the steps that name such a skill expect it to be there: the routes in `review-loop` (`code-review`, `diagnosing-bugs`, `tdd`, `codebase-design`, `handoff`), the worker prompt of `implement-issues` (`tdd`) and the interview in `improve-project-structure` (`grilling`). Install mattpocock/skills separately alongside this pack for the full flow; without it, those steps have no skill to call and the agent has to do that work unaided.
 
 ## Why two packs?
 

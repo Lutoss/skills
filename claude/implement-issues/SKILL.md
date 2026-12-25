@@ -1,6 +1,6 @@
 ---
 name: implement-issues
-description: Implement ready local Markdown issues (for example a to-tickets breakdown) using dependency-aware parallel subagent batches and TDD. Use when the user says /implement-issues, run the issues, implement ready issues, work through .scratch issues, loop over issues, parallelize issue implementation, or wants to start implementation after approving /to-tickets output.
+description: Implement ready local Markdown issues in this skill's issue format (for example a converted to-tickets breakdown) using dependency-aware parallel subagent batches and TDD. Use when the user says /implement-issues, run the issues, implement ready issues, work through .scratch issues, loop over issues, parallelize issue implementation, or wants to start implementation after approving /to-tickets output.
 ---
 
 # Implement Issues
@@ -51,7 +51,7 @@ Status: ready-for-agent
 - 01
 ```
 
-`Status:`, `Labels:` and `Implementation:` are plain lines without Markdown emphasis. `## Blocked by` is its own section with one blocker per line, named by issue number or file name, or `None`; a blocker the scripts cannot match counts as unfinished. The current /to-tickets local template writes `**Status:**` and `**Blocked by:**` as bold inline fields and puts the criteria below them without a heading: the scripts do not read that shape, so rewrite such files into the format above before the first wave.
+`Status:`, `Labels:` and `Implementation:` are plain lines without Markdown emphasis. `## Blocked by` is its own section with one blocker per line, named by its issue number alone (`01`), or `None`; a blocker the scripts cannot match counts as unfinished. The current /to-tickets local template writes `**Status:**` and `**Blocked by:**` as bold inline fields and puts the criteria below them without a heading: the scripts do not read that shape, so rewrite such files into the format above before the first wave.
 
 ## Workflow
 

@@ -11,4 +11,4 @@
 - `review-loop` gets its second opinion from the **Codex CLI** (`codex exec --sandbox read-only`, see `review-loop/references/second-opinion-protocol.md`); the fallback is a subagent with fresh context.
 - `implement-issues` spawns one worker subagent per issue per dependency wave (all Agent calls in a single message = parallel).
 - `youtube-transcript` needs Python 3 plus `ffmpeg` on PATH for the optional frame cards; `yt-dlp` and Pillow are auto-installed by the bundled scripts.
-- References to skills from [mattpocock/skills](https://github.com/mattpocock/skills) (`/code-review`, `/tdd`, `/handoff`, ...) are optional handoff recommendations — install that pack separately for the full flow.
+- Several steps hand off by name to skills from [mattpocock/skills](https://github.com/mattpocock/skills) (`/code-review`, `/tdd`, `/handoff`, ...) and expect them to be installed — install that pack separately for the full flow (details in the root README).

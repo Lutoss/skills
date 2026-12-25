@@ -12,4 +12,4 @@
 - `review-loop` gets its second opinion from **Claude Code** (`claude -p --model opus --effort max`, see `review-loop/references/claude-protocol.md` and `scripts/invoke-claude-review.ps1`).
 - `agent-evals` and `ask-claude` exist only in this pack: `ask-claude` wraps the Claude CLI from the Codex side, `agent-evals` keeps the local evaluation store that `ask-claude` writes to.
 - `youtube-transcript` needs Python 3 plus `ffmpeg` on PATH for the optional frame cards; `yt-dlp` and Pillow are auto-installed by the bundled scripts. Run its scripts with network approval — the sandbox blocks network by default.
-- References to skills from [mattpocock/skills](https://github.com/mattpocock/skills) (`$code-review`, `$tdd`, `$handoff`, ...) are optional handoff recommendations — install that pack separately for the full flow.
+- Several steps hand off by name to skills from [mattpocock/skills](https://github.com/mattpocock/skills) (`$code-review`, `$tdd`, `$handoff`, ...) and expect them to be installed — install that pack separately for the full flow (details in the root README).

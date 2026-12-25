@@ -22,9 +22,9 @@ contents are listed in [README.md](README.md).
   Claude Code version does not know that alias, pass `--model opus`.
   `agent-evals` documents how to register a run without hooks.
 - **README:** states what the pack is and its current state; the structure
-  tree uses the repository name; counts are 7 (Claude) and 9 (Codex); the
-  notes on mattpocock/skills and on `agents/openai.yaml` match what the
-  skills do.
+  tree uses the repository name; counts are 7 (Claude) and 9 (Codex). The
+  README no longer says every skill works without mattpocock/skills: it
+  names the steps that expect a skill from that pack.
 - **CHANGES.md:** rewritten in English and reduced to user-facing changes.
 
 ## 2026-12-08 — Fixes from a repository review
